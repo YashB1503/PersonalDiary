@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Diary</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="login-page">
+        <div class="login-container">
+            <div class="card">
+                <div class="card__body">
+                    <h1 class="login-title">Personal Diary</h1>
+                    <p class="login-subtitle">Sign in to access your diary</p>
+                    
+                    <form id="loginForm" class="login-form">
+                        <div class="form-group">
+                            <label for="username" class="form-label">Username</label>
+                            <input type="text" id="username" name="username" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password" id="password" name="password" class="form-control" required>
+                        </div>
+                        
+                        <button type="submit" class="btn btn--primary btn--full-width">Login</button>
+                    </form>
+                    
+                    <div id="loginError" class="error-message hidden"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Calendar Page -->
+    <div id="calendarPage" class="calendar-page hidden">
+        <div class="calendar-header">
+            <div class="calendar-header-content">
+                <h1>My Diary</h1>
+                <div class="header-actions">
+                    <span id="totalEntries" class="total-entries">0 entries</span>
+                    <button id="logoutBtn" class="btn btn--outline">Logout</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="calendar-container">
+            <div class="calendar-navigation">
+                <button id="prevMonth" class="btn btn--secondary nav-btn">←</button>
+                <h2 id="currentMonth" class="calendar-title"></h2>
+                <button id="nextMonth" class="btn btn--secondary nav-btn">→</button>
+            </div>
+            
+            <div class="calendar-grid">
+                <div class="day-headers">
+                    <div class="day-header">Sun</div>
+                    <div class="day-header">Mon</div>
+                    <div class="day-header">Tue</div>
+                    <div class="day-header">Wed</div>
+                    <div class="day-header">Thu</div>
+                    <div class="day-header">Fri</div>
+                    <div class="day-header">Sat</div>
+                </div>
+                <div id="calendarDays" class="calendar-days"></div>
+            </div>
+        </div>
+        
+        <div class="diary-stats">
+            <div class="stats-info">
+                <span class="legend-item">
+                    <span class="legend-dot has-entry"></span>
+                    Has diary entry
+                </span>
+                <span class="legend-item">
+                    <span class="legend-dot today"></span>
+                    Today
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Diary Modal -->
+    <div id="diaryModal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalDate">Diary Entry</h3>
+                <button id="closeModal" class="btn btn--outline modal-close">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="diaryText" class="form-label">Write your diary entry</label>
+                    <textarea id="diaryText" class="form-control diary-textarea" placeholder="What happened today?"></textarea>
+                </div>
+                
+                <div class="character-count">
+                    <span id="charCount">0 characters</span>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button id="clearEntry" class="btn btn--outline clear-btn">Clear</button>
+                <div class="modal-actions">
+                    <button id="cancelModal" class="btn btn--secondary">Cancel</button>
+                    <button id="saveEntry" class="btn btn--primary">Save Entry</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Message -->
+    <div id="successMessage" class="success-message hidden">
+        <div class="success-content">
+            <span class="success-text">Diary entry saved successfully!</span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
